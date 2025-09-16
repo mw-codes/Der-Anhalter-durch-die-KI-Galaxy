@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Der Anhalter durch die KI-Galaxis - KEINE PANIK!</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script
+      src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"
+      defer
+    ></script>
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=VT323&family=Share+Tech+Mono&family=Press+Start+2P&display=swap");
+
+      :root {
+        --terminal-green: #00ff41;
+        --terminal-amber: #ffb000;
+        --deep-space: #0a0a0a;
+        --panic-red: #ff0040;
+        --towel-blue: #0099ff;
+      }
+
+      * {
+        cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><text y="20" font-size="20">🚀</text></svg>'),
+          auto;
+      }
+
+      body {
+        font-family: "VT323", monospace;
+        background: var(--deep-space);
+        color: var(--terminal-green);
+        font-size: 18px;
+        position: relative;
+        overflow-x: hidden;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: repeating-linear-gradient(
+          0deg,
+          transparent,
+          transparent 2px,
+          rgba(0, 255, 65, 0.03) 2px,
+          rgba(0, 255, 65, 0.03) 4px
+        );
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .container-main {
+        position: relative;
+        z-index: 2;
+      }
+
+      .dont-panic {
+        font-family: "Press Start 2P", cursive;
+        text-transform: uppercase;
+        animation: panic-pulse 2s ease-in-out infinite;
+        text-shadow: 0 0 10px var(--terminal-green),
+          0 0 20px var(--terminal-green), 0 0 30px var(--terminal-green);
+      }
+
+      @keyframes panic-pulse {
+        0%,
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+        50% {
+          opacity: 0.8;
+          transform: scale(1.02);
+        }
+      }
+
+      .terminal-window {
+        background: rgba(10, 10, 10, 0.95);
+        border: 2px solid var(--terminal-green);
+        border-radius: 8px;
+        box-shadow: 0 0 20px rgba(0, 255, 65, 0.5),
+          inset 0 0 20px rgba(0, 255, 65, 0.05);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .terminal-header {
+        background: var(--terminal-green);
+        color: var(--deep-space);
+        padding: 8px;
+        font-family: "Share Tech Mono", monospace;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .terminal-button {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        display: inline-block;
+        margin-right: 8px;
+      }
+
+      .terminal-content {
+        padding: 20px;
+        font-family: "VT323", monospace;
+        line-height: 1.6;
+      }
+
+      .typing-effect {
+        overflow: hidden;
+        border-right: 3px solid var(--terminal-green);
+        white-space: nowrap;
+        animation: typing 3.5s steps(40, end),
+          blink-caret 0.75s step-end infinite;
+      }
+
+      @keyframes typing {
+        from {
+          width: 0;
+        }
+        to {
+          width: 100%;
+        }
+      }
+
+      @keyframes blink-caret {
+        from,
+        to {
+          border-color: transparent;
+        }
+        50% {
+          border-color: var(--terminal-green);
+        }
+      }
+
+      .glitch {
+        position: relative;
+        animation: glitch-anim 2s infinite linear alternate-reverse;
+      }
+
+      .glitch::before,
+      .glitch::after {
+        content: attr(data-text);
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+      }
+
+      .glitch::before {
+        animation: glitch-anim-1 0.5s infinite linear alternate-reverse;
+        clip: rect(0, 900px, 0, 0);
+        color: var(--panic-red);
+      }
+
+      .glitch::after {
+        animation: glitch-anim-2 0.5s infinite linear alternate-reverse;
+        clip: rect(0, 900px, 0, 0);
+        color: var(--towel-blue);
+      }
+
+      @keyframes glitch-anim {
+        0% {
+          text-shadow: 0 0 10px var(--terminal-green);
+        }
+        100% {
+          text-shadow: 0 0 20px var(--panic-red);
+        }
+      }
+
+      @keyframes glitch-anim-1 {
+        0% {
+          clip: rect(42px, 9999px, 12px, 0);
+        }
+        100% {
+          clip: rect(24px, 9999px, 78px, 0);
+        }
+      }
+
+      @keyframes glitch-anim-2 {
+        0% {
+          clip: rect(12px, 9999px, 42px, 0);
+        }
+        100% {
+          clip: rect(63px, 9999px, 24px, 0);
+        }
+      }
+
+      .panic-button {
+        background: var(--panic-red);
+        color: white;
+        border: 3px solid white;
+        padding: 20px 40px;
+        font-size: 24px;
+        font-family: "Press Start 2P", cursive;
+        text-transform: uppercase;
+        animation: panic-shake 0.5s infinite;
+        box-shadow: 0 0 20px var(--panic-red), 0 0 40px var(--panic-red);
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+
+      .panic-button:hover {
+        animation: panic-shake 0.1s infinite;
+        transform: scale(1.1);
+      }
+
+      @keyframes panic-shake {
+        0%,
+        100% {
+          transform: translateX(0);
+        }
+        25% {
+          transform: translateX(-5px);
+        }
+        75% {
+          transform: translateX(5px);
+        }
+      }
+
+      .towel-indicator {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: var(--towel-blue);
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-family: "Share Tech Mono", monospace;
+        z-index: 1000;
+        animation: slideIn 0.5s ease;
+      }
+
+      @keyframes slideIn {
+        from {
+          transform: translateX(400px);
+        }
+        to {
+          transform: translateX(0);
+        }
+      }
+
+      .matrix-rain {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        opacity: 0.1;
+        z-index: 0;
+      }
+
+      .matrix-drop {
+        position: absolute;
+        color: var(--terminal-green);
+        font-size: 16px;
+        animation: fall linear infinite;
+        font-family: "VT323", monospace;
+      }
+
+      @keyframes fall {
+        to {
+          transform: translateY(100vh);
+        }
+      }
+
+      .prompt-card {
+        background: rgba(0, 255, 65, 0.05);
+        border: 1px solid var(--terminal-green);
+        padding: 20px;
+        margin: 15px 0;
+        transition: all 0.3s;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .prompt-card:hover {
+        background: rgba(0, 255, 65, 0.1);
+        box-shadow: 0 0 20px rgba(0, 255, 65, 0.3);
+        transform: translateY(-2px);
+      }
+
+      .prompt-card::before {
+        content: ">";
+        position: absolute;
+        left: 5px;
+        color: var(--terminal-green);
+        animation: blink 1s infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        50% {
+          opacity: 1;
+        }
+        51%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      .achievement-popup {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background: var(--deep-space);
+        border: 3px solid var(--terminal-green);
+        padding: 30px;
+        z-index: 1000;
+        text-align: center;
+        animation: achievementPop 0.5s forwards;
+      }
+
+      @keyframes achievementPop {
+        0% {
+          transform: translate(-50%, -50%) scale(0) rotate(180deg);
+        }
+        50% {
+          transform: translate(-50%, -50%) scale(1.2) rotate(360deg);
+        }
+        100% {
+          transform: translate(-50%, -50%) scale(1) rotate(360deg);
+        }
+      }
+
+      .loading-dots::after {
+        content: ".";
+        animation: dots 1.5s steps(3) infinite;
+      }
+
+      @keyframes dots {
+        0%,
+        20% {
+          content: ".";
+        }
+        40% {
+          content: "..";
+        }
+        60%,
+        100% {
+          content: "...";
+        }
+      }
+
+      .scanlines::after {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          transparent 50%,
+          rgba(0, 255, 65, 0.03) 50%
+        );
+        background-size: 100% 4px;
+        pointer-events: none;
+        animation: scanlines 8s linear infinite;
+      }
+
+      @keyframes scanlines {
+        0% {
+          background-position: 0 0;
+        }
+        100% {
+          background-position: 0 10px;
+        }
+      }
+    </style>
+  </head>
+  <body x-data="hitchhikersGuide()" x-init="init()">
+    <!-- Matrix Rain Effect -->
+    <div class="matrix-rain" id="matrix-rain"></div>
+
+    <!-- Main Container -->
+    <div class="container-main max-w-6xl mx-auto p-4">
+      <!-- Header Terminal -->
+      <div class="terminal-window mb-8">
+        <div class="terminal-header">
+          <div class="flex items-center">
+            <span class="terminal-button bg-red-500"></span>
+            <span class="terminal-button bg-yellow-500"></span>
+            <span class="terminal-button bg-green-500"></span>
+            <span class="ml-4"
+              >HANDBUCH.exe - Der Anhalter durch die KI-Galaxis v.42.0</span
+            >
+          </div>
+          <span class="text-xs">Status: MEIST HARMLOS</span>
+        </div>
+        <div class="terminal-content">
+          <h1 class="text-4xl mb-4 dont-panic text-center">KEINE PANIK</h1>
+          <div class="text-center mb-6">
+            <p
+              class="typing-effect inline-block text-xl"
+              style="color: var(--terminal-amber)"
+            >
+              Die Antwort auf alles ist 42... aber was war nochmal die Frage?
+            </p>
+          </div>
+          <div class="text-center">
+            <p class="text-lg mb-2">
+              🌌 Das ultimative Handbuch für digitale Anhalter 🌌
+            </p>
+            <p class="text-sm opacity-80">
+              "Am Anfang wurde ChatGPT erschaffen. Das machte viele Leute sehr
+              wütend<br />
+              und wurde allgemein als Schritt in die falsche Richtung
+              angesehen."
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation -->
+      <div class="terminal-window mb-8">
+        <div class="terminal-content">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <button
+              @click="activeSection = 'guide'"
+              :class="activeSection === 'guide' ? 'bg-green-900' : ''"
+              class="p-3 border border-green-500 hover:bg-green-900 transition-all"
+            >
+              📖 HANDBUCH
+            </button>
+            <button
+              @click="activeSection = 'prompts'"
+              :class="activeSection === 'prompts' ? 'bg-green-900' : ''"
+              class="p-3 border border-green-500 hover:bg-green-900 transition-all"
+            >
+              🎯 42 PROMPTS
+            </button>
+            <button
+              @click="activeSection = 'panic'"
+              :class="activeSection === 'panic' ? 'bg-green-900' : ''"
+              class="p-3 border border-green-500 hover:bg-green-900 transition-all"
+            >
+              🚨 PANIK-MODUS
+            </button>
+            <button
+              @click="activeSection = 'babel'"
+              :class="activeSection === 'babel' ? 'bg-green-900' : ''"
+              class="p-3 border border-green-500 hover:bg-green-900 transition-all"
+            >
+              🐟 BABEL-FISCH
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Guide Section -->
+      <div
+        x-show="activeSection === 'guide'"
+        x-transition
+        class="terminal-window mb-8"
+      >
+        <div class="terminal-header">
+          <span>📖 DAS HANDBUCH SAGT...</span>
+        </div>
+        <div class="terminal-content scanlines">
+          <div class="mb-6">
+            <h2 class="text-2xl mb-4 glitch" data-text="PROKRASTINATION">
+              PROKRASTINATION
+            </h2>
+            <div class="pl-4 border-l-4 border-green-500">
+              <p class="mb-2">
+                <strong>Definition:</strong> Die Kunst, mit gestern Schritt zu
+                halten
+              </p>
+              <p class="mb-2">
+                <strong>Erdlings-Problem:</strong> Menschen verbringen 83% ihrer
+                Zeit damit, die anderen 17% zu vermeiden
+              </p>
+              <p class="mb-2">
+                <strong>Panik-Level:</strong>
+                <span class="text-yellow-500">GERING BIS MITTEL</span> (außer
+                Sonntag 23:47 Uhr)
+              </p>
+              <p>
+                <strong>Lösung:</strong> Frage die KI nach den 5 kleinsten
+                möglichen Schritten. Die Antwort ist NICHT 42, aber es hilft.
+              </p>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <h2 class="text-2xl mb-4">DAS RESTAURANT AM ENDE DER DEADLINE</h2>
+            <div
+              class="bg-red-900 bg-opacity-20 border border-red-500 p-4 rounded"
+            >
+              <p class="mb-2">🍽️ <strong>Speisekarte des Grauens:</strong></p>
+              <ul class="ml-4">
+                <li>
+                  • Vorspeise: "Ich fang gleich an"
+                  <span class="text-xs opacity-60"
+                    >(mariniert seit 3 Wochen)</span
+                  >
+                </li>
+                <li>
+                  • Hauptgang: "Das dauert nur 5 Minuten"
+                  <span class="text-xs opacity-60"
+                    >(serviert nach 3 Stunden)</span
+                  >
+                </li>
+                <li>
+                  • Dessert: "Morgen ist auch noch ein Tag"
+                  <span class="text-xs opacity-60"
+                    >(Spoiler: Ist es nicht)</span
+                  >
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="mb-6">
+            <h2 class="text-2xl mb-4">DIE UNENDLICHE UNWAHRSCHEINLICHKEIT</h2>
+            <p class="mb-4">
+              Die Wahrscheinlichkeit, dass du heute produktiv bist:
+              <span class="text-red-500">1:∞</span>
+            </p>
+            <button @click="activateImprobability()" class="panic-button">
+              UNWAHRSCHEINLICHKEITSANTRIEB AKTIVIEREN
+            </button>
+            <div
+              x-show="improbabilityActive"
+              x-transition
+              class="mt-4 p-4 border border-blue-500"
+            >
+              <p class="text-blue-400" x-text="improbabilityMessage"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Prompts Section -->
+      <div
+        x-show="activeSection === 'prompts'"
+        x-transition
+        class="terminal-window mb-8"
+      >
+        <div class="terminal-header">
+          <span>🎯 DIE 42 ESSENTIELLEN PROMPTS</span>
+        </div>
+        <div class="terminal-content">
+          <div class="mb-4">
+            <input
+              type="text"
+              x-model="promptSearch"
+              placeholder="Suche in der unendlichen Prompt-Bibliothek..."
+              class="w-full p-3 bg-black border border-green-500 text-green-400 focus:outline-none focus:border-green-400"
+            />
+          </div>
+
+          <template x-for="prompt in filteredPrompts" :key="prompt.id">
+            <div class="prompt-card">
+              <div class="flex justify-between items-start mb-2">
+                <h3
+                  class="text-xl font-bold pl-4"
+                  x-text="`#${prompt.id}: ${prompt.title}`"
+                ></h3>
+                <button
+                  @click="copyPrompt(prompt)"
+                  class="text-yellow-500 hover:text-yellow-400"
+                >
+                  📋 KOPIEREN
+                </button>
+              </div>
+              <div class="bg-black p-3 rounded mb-2">
+                <code class="text-sm" x-text="prompt.text"></code>
+              </div>
+              <div class="flex justify-between items-center text-sm">
+                <span
+                  class="text-yellow-500"
+                  x-text="`Panik-Level: ${prompt.panicLevel}`"
+                ></span>
+                <span
+                  class="text-green-400"
+                  x-text="`Erfolgsquote: ${prompt.successRate}%`"
+                ></span>
+              </div>
+            </div>
+          </template>
+        </div>
+      </div>
+
+      <!-- Panic Mode Section -->
+      <div
+        x-show="activeSection === 'panic'"
+        x-transition
+        class="terminal-window mb-8"
+      >
+        <div class="terminal-header bg-red-500">
+          <span class="text-white">🚨 PANIK-MODUS AKTIVIERT</span>
+        </div>
+        <div class="terminal-content">
+          <div class="text-center mb-6">
+            <h2 class="text-3xl mb-4 glitch" data-text="KEINE PANIK!">
+              KEINE PANIK!
+            </h2>
+            <p class="text-xl mb-4">
+              Deine Deadline war:
+              <span
+                class="text-red-500 font-bold"
+                x-text="deadlineStatus"
+              ></span>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+            <button
+              @click="panicLevel = 1"
+              class="p-4 border-2 border-green-500 hover:bg-green-900"
+            >
+              😌 LEICHTE SORGE<br />
+              <span class="text-sm">Noch Zeit</span>
+            </button>
+            <button
+              @click="panicLevel = 2"
+              class="p-4 border-2 border-yellow-500 hover:bg-yellow-900"
+            >
+              😰 MITTLERE PANIK<br />
+              <span class="text-sm">Wird knapp</span>
+            </button>
+            <button
+              @click="panicLevel = 3"
+              class="p-4 border-2 border-red-500 hover:bg-red-900"
+            >
+              🔥 VOLLE PANIK<br />
+              <span class="text-sm">War gestern</span>
+            </button>
+          </div>
+
+          <div
+            x-show="panicSolution"
+            x-transition
+            class="p-4 border-2 border-green-500 bg-black"
+          >
+            <h3 class="text-xl mb-2">NOTFALL-PROTOKOLL:</h3>
+            <div x-html="panicSolution"></div>
+          </div>
+
+          <div class="text-center mt-6">
+            <button @click="emergencyProtocol()" class="panic-button">
+              🚀 NOTFALL-PROTOKOLL INITIIEREN
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Babel Fish Translator -->
+      <div
+        x-show="activeSection === 'babel'"
+        x-transition
+        class="terminal-window mb-8"
+      >
+        <div class="terminal-header bg-blue-500">
+          <span class="text-white">🐟 BABEL-FISCH ÜBERSETZER</span>
+        </div>
+        <div class="terminal-content">
+          <h2 class="text-2xl mb-4">
+            Übersetze deine vagen Wünsche in präzise KI-Prompts
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block mb-2 text-yellow-500">WAS DU SAGST:</label>
+              <textarea
+                x-model="babelInput"
+                placeholder="z.B. 'Ich muss produktiver werden'"
+                class="w-full h-32 p-3 bg-black border border-green-500 text-green-400 focus:outline-none"
+              >
+              </textarea>
+            </div>
+            <div>
+              <label class="block mb-2 text-yellow-500"
+                >WAS DIE KI VERSTEHT:</label
+              >
+              <div
+                class="w-full h-32 p-3 bg-black border border-red-500 text-red-400 overflow-auto"
+              >
+                <span x-text="babelMisunderstanding"></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="text-center my-4">
+            <button
+              @click="translateBabel()"
+              class="px-6 py-3 bg-blue-600 hover:bg-blue-700 text-white"
+            >
+              🐟 ÜBERSETZEN
+            </button>
+          </div>
+
+          <div x-show="babelOutput" x-transition>
+            <label class="block mb-2 text-green-400"
+              >WAS DU EIGENTLICH BRAUCHST:</label
+            >
+            <div class="p-4 bg-black border-2 border-green-500">
+              <code class="text-green-400" x-text="babelOutput"></code>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Stats Bar -->
+      <div class="terminal-window">
+        <div class="terminal-content">
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+            <div>
+              <div class="text-2xl mb-1">📅</div>
+              <div
+                class="text-xl font-bold"
+                x-text="stats.procrastinationDays"
+              ></div>
+              <div class="text-xs opacity-60">Tage prokrastiniert</div>
+            </div>
+            <div>
+              <div class="text-2xl mb-1">☕</div>
+              <div
+                class="text-xl font-bold"
+                x-text="stats.coffeeConsumed"
+              ></div>
+              <div class="text-xs opacity-60">Liter Kaffee</div>
+            </div>
+            <div>
+              <div class="text-2xl mb-1">🧠</div>
+              <div
+                class="text-xl font-bold"
+                x-text="stats.brainCellsLost"
+              ></div>
+              <div class="text-xs opacity-60">Gehirnzellen verloren</div>
+            </div>
+            <div>
+              <div class="text-2xl mb-1">🏆</div>
+              <div
+                class="text-xl font-bold"
+                x-text="stats.achievementPoints"
+              ></div>
+              <div class="text-xs opacity-60">Punkte gesammelt</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Quote -->
+      <div class="text-center mt-8 mb-4 opacity-60">
+        <p class="text-sm" x-text="randomQuote"></p>
+        <p class="text-xs mt-2">
+          - Das Handbuch, Kapitel
+          <span x-text="Math.floor(Math.random() * 42) + 1"></span>
+        </p>
+      </div>
+    </div>
+
+    <!-- Towel Reminder -->
+    <div x-show="showTowelReminder" x-transition class="towel-indicator">
+      🏖️ Vergiss dein Handtuch nicht!
+    </div>
+
+    <!-- Achievement Popup -->
+    <div x-show="achievementUnlocked" x-transition class="achievement-popup">
+      <div class="text-4xl mb-2">🏆</div>
+      <h3 class="text-xl font-bold mb-2" x-text="currentAchievement.title"></h3>
+      <p x-text="currentAchievement.description"></p>
+    </div>
+
+    <script>
+      function hitchhikersGuide() {
+        return {
+          activeSection: "guide",
+          promptSearch: "",
+          babelInput: "",
+          babelMisunderstanding: "",
+          babelOutput: "",
+          improbabilityActive: false,
+          improbabilityMessage: "",
+          panicLevel: 0,
+          panicSolution: "",
+          deadlineStatus: "vor 3 Tagen",
+          showTowelReminder: false,
+          achievementUnlocked: false,
+          currentAchievement: {},
+          stats: {
+            procrastinationDays: 42,
+            coffeeConsumed: 217,
+            brainCellsLost: "∞",
+            achievementPoints: 1337,
+          },
+          randomQuote: "",
+          quotes: [
+            "Zeit ist eine Illusion. Deadlines doppelt so.",
+            "Das Leben ist weit zu wichtig, um es ernst zu nehmen.",
+            "Fliegen ist die Kunst, sich auf den Boden zu werfen und zu verfehlen.",
+            "Die Antwort auf die ultimative Frage ist 42. Die Frage lautet: Wie viele Tabs hast du offen?",
+            "Es gibt eine Theorie, die besagt, wenn jemals irgendwer genau herausfindet, wozu ChatGPT da ist und warum es da ist, dann verschwindet es auf der Stelle und wird durch noch etwas Bizarreres und Unbegreiflicheres ersetzt.",
+            "Ich könnte dir von der Produktivität erzählen, aber du würdest es nicht mögen.",
+            "Die erste Million Jahre waren die schlimmsten. Und die zweiten Million Jahre, die waren auch die schlimmsten.",
+            "Panik ist das erste Stadium der Erleuchtung.",
+          ],
+          prompts: [
+            {
+              id: 1,
+              title: "Der Prokrastinations-Vernichter",
+              text: "Ich muss [AUFGABE] machen, prokrastiniere aber seit [ZEIT]. Gib mir den KLEINSTEN möglichen Schritt, den selbst ein deprimiertes Faultier schaffen würde. Maximum 30 Sekunden Aufwand.",
+              panicLevel: "NIEDRIG",
+              successRate: 92,
+            },
+            {
+              id: 2,
+              title: "Der Montags-Überlebens-Guide",
+              text: "Es ist Montag. Mein Gehirn ist noch im Wochenende. Liste 3 Dinge die ich tun kann, die wie Arbeit aussehen, aber eigentlich keine sind.",
+              panicLevel: "MITTEL",
+              successRate: 87,
+            },
+            {
+              id: 3,
+              title: "Die Meeting-Flucht",
+              text: "Ich sitze in einem sinnlosen Meeting. Generiere intelligente Fragen, die mich beschäftigt aussehen lassen, aber das Meeting NICHT verlängern.",
+              panicLevel: "HOCH",
+              successRate: 94,
+            },
+            {
+              id: 4,
+              title: "Der Ausreden-Generator 3000",
+              text: "Meine Deadline war [ZEITPUNKT]. Ich habe nichts gemacht. Generiere eine kreative, fast glaubwürdige Ausrede, die technische Probleme involviert.",
+              panicLevel: "KRITISCH",
+              successRate: 73,
+            },
+            {
+              id: 5,
+              title: "Der Energie-Vampir-Detektor",
+              text: "Liste alle Dinge die ich heute gemacht habe. Identifiziere die 3 größten Energie-Vampire und gib mir eine Strategie sie morgen zu vermeiden.",
+              panicLevel: "NIEDRIG",
+              successRate: 89,
+            },
+            {
+              id: 6,
+              title: "Die 2-Minuten-Illusion",
+              text: "Diese Aufgabe dauert angeblich 'nur 2 Minuten': [AUFGABE]. Sag mir die ECHTE Zeit und wie ich mich selbst austricksen kann anzufangen.",
+              panicLevel: "MITTEL",
+              successRate: 91,
+            },
+            {
+              id: 7,
+              title: "Der Perfektionismus-Killer",
+              text: "Ich arbeite seit [ZEIT] an [PROJEKT] und es ist immer noch nicht perfekt. Gib mir die Erlaubnis aufzuhören und erkläre warum 'gut genug' besser ist als 'perfekt aber nie fertig'.",
+              panicLevel: "MITTEL",
+              successRate: 88,
+            },
+            {
+              id: 42,
+              title: "Die Ultimative Antwort",
+              text: "Was ist der Sinn des Lebens, des Universums und des ganzen Rests? Und wie hilft mir das bei meiner Todo-Liste?",
+              panicLevel: "EXISTENZIELL",
+              successRate: 42,
+            },
+          ],
+          filteredPrompts() {
+            if (!this.promptSearch) return this.prompts;
+            return this.prompts.filter(
+              (p) =>
+                p.title
+                  .toLowerCase()
+                  .includes(this.promptSearch.toLowerCase()) ||
+                p.text.toLowerCase().includes(this.promptSearch.toLowerCase())
+            );
+          },
+
+          init() {
+            // Create matrix rain effect
+            this.createMatrixRain();
+
+            // Set random quote
+            this.randomQuote =
+              this.quotes[Math.floor(Math.random() * this.quotes.length)];
+
+            // Random towel reminder
+            setInterval(() => {
+              if (Math.random() > 0.9) {
+                this.showTowelReminder = true;
+                setTimeout(() => {
+                  this.showTowelReminder = false;
+                }, 5000);
+              }
+            }, 30000);
+
+            // Update stats randomly
+            setInterval(() => {
+              this.stats.coffeeConsumed++;
+              if (Math.random() > 0.7) {
+                this.stats.procrastinationDays++;
+              }
+            }, 10000);
+          },
+
+          createMatrixRain() {
+            const matrixRain = document.getElementById("matrix-rain");
+            const characters =
+              "42アイウエオカキクケコサシスセソタチツテトナニヌネノハヒフヘホマミムメモヤユヨラリルレロワヲン";
+
+            for (let i = 0; i < 30; i++) {
+              const drop = document.createElement("div");
+              drop.className = "matrix-drop";
+              drop.style.left = Math.random() * 100 + "%";
+              drop.style.animationDuration = Math.random() * 10 + 5 + "s";
+              drop.style.animationDelay = Math.random() * 5 + "s";
+
+              let text = "";
+              for (let j = 0; j < 20; j++) {
+                text +=
+                  characters[Math.floor(Math.random() * characters.length)] +
+                  "<br>";
+              }
+              drop.innerHTML = text;
+              matrixRain.appendChild(drop);
+            }
+          },
+
+          copyPrompt(prompt) {
+            navigator.clipboard.writeText(prompt.text);
+
+            // Show achievement for first copy
+            if (this.stats.achievementPoints === 1337) {
+              this.unlockAchievement({
+                title: "ERSTER KONTAKT",
+                description:
+                  "Du hast deinen ersten Prompt kopiert. Die Reise beginnt!",
+              });
+              this.stats.achievementPoints += 42;
+            }
+
+            // Visual feedback
+            const originalTitle = prompt.title;
+            prompt.title = "✓ KOPIERT!";
+            setTimeout(() => {
+              prompt.title = originalTitle;
+            }, 2000);
+          },
+
+          activateImprobability() {
+            this.improbabilityActive = true;
+            const messages = [
+              "Arbeite rückwärts. Beginne mit der Belohnung. Esse erst den Kuchen, dann erledige die Aufgabe aus Schuld.",
+              "Stelle einen Timer auf 7 Minuten. Warum 7? Weil es keine 5 sind und das verwirrt dein Gehirn genug um anzufangen.",
+              "Schreibe deine Todo-Liste in Haikus. Die poetische Beschränkung macht sie weniger bedrohlich.",
+              "Würfle. Bei 1-3 machst du die Aufgabe. Bei 4-6 auch. Der Würfel hat gesprochen.",
+              "Tue so als wärst du ein Roboter. Roboter prokrastinieren nicht. BEEP BOOP AUFGABE ERLEDIGEN.",
+              "Benenne deine Aufgabe um. 'Steuererklärung' wird zu 'Boss Battle mit dem Finanzamt'. Macht's nicht einfacher, aber epischer.",
+            ];
+            this.improbabilityMessage =
+              messages[Math.floor(Math.random() * messages.length)];
+
+            // Glitch effect
+            document.body.style.filter = "hue-rotate(90deg)";
+            setTimeout(() => {
+              document.body.style.filter = "none";
+            }, 500);
+          },
+
+          emergencyProtocol() {
+            const solutions = {
+              1: `
+                            <p>📌 PROTOKOLL: LEICHTE SORGE</p>
+                            <ol class="list-decimal ml-6 mt-2">
+                                <li>Atme tief durch. Dann noch mal.</li>
+                                <li>Schreibe EINE Sache auf die du in 5 Minuten erledigen kannst</li>
+                                <li>Mach diese Sache</li>
+                                <li>Belohne dich mit 10 Minuten Reddit</li>
+                                <li>Wiederhole (vielleicht)</li>
+                            </ol>
+                        `,
+              2: `
+                            <p>📌 PROTOKOLL: MITTLERE PANIK</p>
+                            <ol class="list-decimal ml-6 mt-2">
+                                <li>Schließe alle Browser-Tabs (ja, ALLE 47)</li>
+                                <li>Schreibe eine Email an dich selbst aus der Zukunft</li>
+                                <li>Setze einen Timer auf 25 Minuten</li>
+                                <li>Arbeite wie ein Verrückter</li>
+                                <li>Wenn der Timer klingelt, bist du 5% fertig. Das ist Fortschritt!</li>
+                            </ol>
+                        `,
+              3: `
+                            <p>📌 PROTOKOLL: VOLLE PANIK</p>
+                            <ol class="list-decimal ml-6 mt-2">
+                                <li>Akzeptiere dein Schicksal</li>
+                                <li>Mach Kaffee (oder drei)</li>
+                                <li>Öffne die Datei. Nur öffnen. Nicht nachdenken.</li>
+                                <li>Schreibe IRGENDETWAS. Auch wenn es Müll ist.</li>
+                                <li>Müll kann man editieren. Nichts nicht.</li>
+                                <li>Schicke eine kryptische Nachricht dass du "dran arbeitest"</li>
+                                <li>ARBEITE TATSÄCHLICH DRAN</li>
+                            </ol>
+                        `,
+            };
+
+            this.panicSolution = solutions[this.panicLevel] || solutions[1];
+
+            // Dramatic effect
+            document.body.style.backgroundColor = "#200000";
+            setTimeout(() => {
+              document.body.style.backgroundColor = "var(--deep-space)";
+            }, 300);
+          },
+
+          translateBabel() {
+            // First show misunderstanding
+            const misunderstandings = {
+              produktiver:
+                "Schreibe mir einen 5000-Wörter Aufsatz über die Geschichte der Produktivität von der Steinzeit bis heute",
+              erfolg:
+                "Liste alle erfolgreichen Menschen der Geschichte alphabetisch sortiert",
+              motivation:
+                "Erkläre die neurochemischen Prozesse der Motivation in medizinischen Fachbegriffen",
+              anfangen:
+                "Erstelle einen 47-Schritte Plan mit Gantt-Chart und Risk Assessment",
+            };
+
+            // Find keywords and create misunderstanding
+            let foundMisunderstanding = false;
+            for (let key in misunderstandings) {
+              if (this.babelInput.toLowerCase().includes(key)) {
+                this.babelMisunderstanding = misunderstandings[key];
+                foundMisunderstanding = true;
+                break;
+              }
+            }
+
+            if (!foundMisunderstanding) {
+              this.babelMisunderstanding =
+                "Verfasse eine philosophische Abhandlung über " +
+                this.babelInput +
+                " mit Bezug zu Kant, Nietzsche und Spongebob.";
+            }
+
+            // Then provide the actual useful translation
+            setTimeout(() => {
+              const translations = {
+                produktiver:
+                  "Ich sitze seit 2 Stunden vor [AUFGABE] und habe noch nicht angefangen. Gib mir EINEN konkreten Mini-Schritt für die nächsten 2 Minuten.",
+                motivation:
+                  "Ich habe null Motivation für [AUFGABE]. Verwandle sie in ein Spiel mit Punkten und Levels.",
+                erfolg:
+                  "Definiere den kleinstmöglichen Erfolg für heute, der trotzdem zählt.",
+                anfangen:
+                  "Ich kann nicht anfangen. Gib mir eine 30-Sekunden-Aufwärmübung für mein Gehirn.",
+              };
+
+              let foundTranslation = false;
+              for (let key in translations) {
+                if (this.babelInput.toLowerCase().includes(key)) {
+                  this.babelOutput = translations[key];
+                  foundTranslation = true;
+                  break;
+                }
+              }
+
+              if (!foundTranslation) {
+                this.babelOutput = `Ich will ${this.babelInput}, aber mein Gehirn will nicht. Hacke mein Gehirn mit dem einfachsten möglichen ersten Schritt.`;
+              }
+            }, 1500);
+          },
+
+          unlockAchievement(achievement) {
+            this.currentAchievement = achievement;
+            this.achievementUnlocked = true;
+            setTimeout(() => {
+              this.achievementUnlocked = false;
+            }, 3000);
+          },
+        };
+      }
+    </script>
+  </body>
+</html>
